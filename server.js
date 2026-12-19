@@ -81,7 +81,7 @@ function publicUser(user) {
 }
 
 async function initialiseDatabase() {
-  const schema = fs.readFileSync(path.join(__dirname, "schema.sql"), "utf8");
+  const schema = fs.readFileSync(path.join(__dirname, "database", "schema.sql"), "utf8");
   await pool.query(schema);
 
   const tipCount = await pool.query("SELECT COUNT(*)::int AS n FROM tips");
