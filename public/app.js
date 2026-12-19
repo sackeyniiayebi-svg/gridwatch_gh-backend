@@ -6,6 +6,7 @@ const backupOptions = ["None","Inverter","Solar","Power bank","Generator","Other
 async function api(url, options = {}) {
   const response = await fetch(url, {
     ...options,
+    credentials: "include",
     headers: { "Content-Type": "application/json", ...(options.headers || {}) }
   });
   const data = await response.json().catch(() => ({}));
