@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GridWatch GH | Community Power Updates</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#"><span class="brand-mark">⚡</span><span>GridWatch <b>GH</b><small>Community power updates</small></span></a>
+  <nav><a href="#reports">Outage reports</a><a href="#advice">Community advice</a><a href="#profile">My profile</a></nav>
+  <div class="auth-area"><span id="welcome"></span><button id="loginOpen" class="btn btn-outline">Log in</button><button id="registerOpen" class="btn btn-primary">Create account</button><button id="logoutBtn" class="btn btn-outline hidden">Log out</button></div>
+</header>
+<main>
+  <section class="hero">
+    <div class="hero-copy"><span class="eyebrow">POWER INFORMATION, FROM YOUR COMMUNITY</span><h1>Know what's happening with power in your area.</h1><p>Share outage updates, check neighbourhood reports and learn practical ways to prepare for power interruptions.</p><a class="btn btn-light" href="#reports">Explore community reports ↓</a></div>
+    <div class="hero-card"><div class="pulse"></div><span class="muted-light">GRIDWATCH GH</span><h2>Stay informed.<br>Stay prepared.</h2><p>Community reports are reviewed before they appear publicly.</p><div class="hero-stat"><span>Local updates</span><strong>Community powered</strong></div></div>
+  </section>
+
+  <section class="section" id="reports">
+    <div class="section-heading"><div><span class="eyebrow">LIVE COMMUNITY LOG</span><h2>Power status reports</h2><p>Browse reviewed reports submitted by people in your area.</p></div><button id="reportOpen" class="btn btn-primary">＋ Submit a report</button></div>
+    <div class="filters">
+      <label>Area<select id="filterArea"><option value="">All areas</option></select></label>
+      <label>Status<select id="filterStatus"><option value="">All statuses</option><option>Power On</option><option>Outage</option><option>Low Voltage</option><option>Fluctuating</option></select></label>
+      <label>When<select id="filterRecency"><option value="">Any time</option><option value="24h">Last 24 hours</option><option value="7d">Last 7 days</option></select></label>
+      <button id="applyFilters" class="btn btn-dark">Apply filters</button>
+    </div>
+    <div id="reportsList" class="report-grid"><p class="empty">Loading reports…</p></div>
+  </section>
+
+  <section class="section advice-section" id="advice">
+    <div class="section-heading"><div><span class="eyebrow">PREPARE AND SHARE</span><h2>Community advice & safety</h2><p>Simple reminders for backup power and responsible energy use.</p></div></div>
+    <div id="tipsList" class="tips-grid"></div>
+    <div class="advisory-wrap"><div><span class="eyebrow">OFFICIAL UPDATES</span><h3>Safety advisories</h3><p>Announcements published by GridWatch administrators.</p></div><div id="advisoriesList" class="advisories"></div></div>
+  </section>
+
+  <section class="section profile-section" id="profile">
+    <div class="section-heading"><div><span class="eyebrow">YOUR ACCOUNT</span><h2>My profile</h2><p>Set your neighbourhood and preferred backup option.</p></div></div>
+    <form id="profileForm" class="form-card hidden">
+      <label>Neighbourhood / area<input id="profileArea" required maxlength="80"></label>
+      <label>Preferred backup option<select id="profileBackup"><option>None</option><option>Inverter</option><option>Solar</option><option>Power bank</option><option>Generator</option><option>Other</option></select></label>
+      <button class="btn btn-primary">Save profile</button>
+    </form>
+    <p id="profilePrompt" class="notice">Log in or create an account to manage your profile and submit reports.</p>
+  </section>
+
+  <section class="section admin-section hidden" id="admin">
+    <div class="section-heading"><div><span class="eyebrow">ADMINISTRATION</span><h2>Admin dashboard</h2><p>Review community submissions and publish official safety advisories.</p></div></div>
+    <div id="metrics" class="metrics"></div>
+    <h3>Reports awaiting review and report history</h3><div id="adminReports"></div>
+    <form id="advisoryForm" class="form-card"><h3>Publish an official advisory</h3><label>Title<input id="advisoryTitle" required maxlength="120"></label><label>Area<input id="advisoryArea" value="All areas"></label><label>Message<textarea id="advisoryMessage" required maxlength="1000"></textarea></label><button class="btn btn-primary">Publish advisory</button></form>
+  </section>
+</main>
+<footer><strong>⚡ GridWatch GH</strong><span>Community information tool. Reports are user-submitted and may not represent official utility updates.</span></footer>
+
+<div id="modal" class="modal hidden"><div class="modal-card"><button id="modalClose" class="modal-close" aria-label="Close">×</button><div id="modalContent"></div></div></div>
+<div id="toast" class="toast" role="status"></div>
+<script src="app.js"></script>
+</body>
+</html>
